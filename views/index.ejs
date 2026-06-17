@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <header class="site-header">
+    <h1>NoteTaker</h1>
+    <a class="btn" href="/notes/new">+ New note</a>
+  </header>
+
+  <main>
+    <% if (notes.length === 0) { %>
+      <p class="empty">No notes yet. <a href="/notes/new">Create your first one.</a></p>
+    <% } else { %>
+      <ul class="notes">
+        <% notes.forEach(function (note) { %>
+          <li class="note">
+            <h2><%= note.title %></h2>
+            <p class="note-body"><%= note.body %></p>
+            <time><%= new Date(note.created_at).toLocaleString() %></time>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>

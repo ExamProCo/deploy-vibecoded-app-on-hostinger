@@ -1,0 +1,19 @@
+{
+  "name": "notetaker-app",
+  "version": "1.0.0",
+  "description": "A sample Node.js notes application (Express + EJS + MySQL) for deployment to Hostinger",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

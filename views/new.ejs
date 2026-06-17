@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <header class="site-header">
+    <h1>New note</h1>
+    <a class="btn" href="/">&larr; Back</a>
+  </header>
+
+  <main>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form class="note-form" action="/notes" method="POST">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        maxlength="255"
+        required
+        value="<%= (typeof values !== 'undefined' && values.title) ? values.title : '' %>"
+      />
+
+      <label for="body">Body</label>
+      <textarea id="body" name="body" rows="8" required><%= (typeof values !== 'undefined' && values.body) ? values.body : '' %></textarea>
+
+      <button type="submit" class="btn">Save note</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  mysql:
+    # Hostinger's Web/Cloud hosting runs MariaDB, so we match it locally.
+    image: mariadb:11.4
+    container_name: hostinger-mysql
+    restart: unless-stopped
+    # Credentials are pulled from .env so the container matches the app config.
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-notetaker}
+      # The app's .env uses an empty root password locally.
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql-data:
